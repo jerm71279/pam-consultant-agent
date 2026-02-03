@@ -1,0 +1,104 @@
+# PAM Consultant Agent - Configuration Settings
+# Environment-specific settings for dev/staging/prod
+
+defaults:
+  log_level: INFO
+  output_format: json
+  batch_size: 100
+  api_timeout: 30
+  retry_attempts: 3
+
+environments:
+  dev:
+    log_level: DEBUG
+    api_timeout: 60
+    validation_strict: false
+    human_review_required: false
+    dry_run_default: true
+
+  staging:
+    log_level: INFO
+    api_timeout: 45
+    validation_strict: true
+    human_review_required: true
+    dry_run_default: false
+
+  prod:
+    log_level: WARNING
+    api_timeout: 30
+    validation_strict: true
+    human_review_required: true
+    dry_run_default: false
+    audit_logging: true
+
+# Assessment settings
+assessment:
+  domains: 10
+  controls_per_domain: 5
+  maturity_levels:
+    L1: { min: 0, max: 33, label: "Initial" }
+    L2: { min: 34, max: 66, label: "Developing" }
+    L3: { min: 67, max: 100, label: "Optimized" }
+
+# NHI Discovery settings
+nhi_discovery:
+  risk_thresholds:
+    low: { min: 5, max: 8 }
+    medium: { min: 9, max: 12 }
+    high: { min: 13, max: 15 }
+  classification_patterns:
+    service_account:
+      - "svc_*"
+      - "*_svc"
+      - "sa-*"
+    scheduled_task:
+      - "*_task"
+      - "batch_*"
+      - "job_*"
+    application:
+      - "app_*"
+      - "*_app"
+      - "ccp_*"
+
+# Migration validation settings
+migration:
+  validation_checks:
+    - count_comparison
+    - heartbeat_status
+    - permission_mapping
+    - folder_structure
+    - metadata_integrity
+    - group_assignments
+    - password_policies
+    - access_patterns
+    - audit_continuity
+    - recording_preservation
+  variance_threshold: 1.0  # Max acceptable % variance in counts
+  heartbeat_timeout: 300   # Seconds to wait for heartbeat
+
+# API endpoints (set via environment variables)
+api:
+  cyberark:
+    url: "${CYBERARK_URL}"
+    verify_ssl: true
+  secret_server:
+    url: "${SECRET_SERVER_URL}"
+    verify_ssl: true
+
+# Human review gates
+human_review_gates:
+  nhi_classification:
+    trigger: "risk >= high"
+    approval_required: true
+  code_conversion:
+    trigger: "any ccp code"
+    approval_required: true
+  migration_wave:
+    trigger: "before wave execution"
+    approval_required: true
+  assessment_findings:
+    trigger: "before delivery"
+    approval_required: true
+  rollback_decision:
+    trigger: "validation failures > threshold"
+    approval_required: true

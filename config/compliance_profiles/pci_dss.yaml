@@ -1,0 +1,84 @@
+# PCI-DSS 4.0 Compliance Profile
+# Maps PAM controls to PCI-DSS requirements
+
+name: PCI-DSS 4.0
+version: "4.0"
+description: Payment Card Industry Data Security Standard
+
+requirements:
+  - id: "7.1"
+    title: "Processes to restrict access"
+    pam_domains: [D4]
+    pam_controls: [D4.1, D4.3]
+    priority: high
+
+  - id: "7.2.4"
+    title: "Privileged user IDs managed"
+    pam_domains: [D1, D4]
+    pam_controls: [D1.1, D4.1]
+    priority: high
+
+  - id: "7.2.5"
+    title: "Access assigned per least privilege"
+    pam_domains: [D4]
+    pam_controls: [D4.1, D4.2]
+    priority: high
+
+  - id: "7.2.5.1"
+    title: "Access reviews for privileged accounts"
+    pam_domains: [D4]
+    pam_controls: [D4.5]
+    priority: medium
+
+  - id: "8.2.2"
+    title: "Group/shared accounts managed"
+    pam_domains: [D1, D2]
+    pam_controls: [D1.2, D2.1]
+    priority: high
+
+  - id: "8.3.1"
+    title: "MFA for all access to CDE"
+    pam_domains: [D6]
+    pam_controls: [D6.1, D6.2]
+    priority: critical
+
+  - id: "8.3.4"
+    title: "MFA for remote access"
+    pam_domains: [D6]
+    pam_controls: [D6.2]
+    priority: critical
+
+  - id: "8.3.5"
+    title: "Passwords meet complexity"
+    pam_domains: [D3]
+    pam_controls: [D3.4]
+    priority: high
+
+  - id: "8.3.9"
+    title: "Passwords changed every 90 days"
+    pam_domains: [D3]
+    pam_controls: [D3.2]
+    priority: medium
+
+  - id: "10.2.1.1"
+    title: "Log admin actions"
+    pam_domains: [D7]
+    pam_controls: [D7.1]
+    priority: high
+
+  - id: "10.3"
+    title: "Audit logs protected"
+    pam_domains: [D7]
+    pam_controls: [D7.2]
+    priority: high
+
+  - id: "10.5"
+    title: "Audit log history retained"
+    pam_domains: [D7]
+    pam_controls: [D7.5]
+    priority: medium
+
+minimum_maturity:
+  critical: L3
+  high: L2
+  medium: L1

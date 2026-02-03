@@ -1,0 +1,105 @@
+# NIST 800-53 Rev 5 Compliance Profile
+# Maps PAM controls to NIST requirements
+
+name: NIST 800-53 Rev 5
+version: "Rev 5"
+description: Security and Privacy Controls for Information Systems
+
+requirements:
+  # Access Control Family
+  - id: "AC-2"
+    title: "Account Management"
+    pam_domains: [D1, D4]
+    pam_controls: [D1.1, D1.2, D1.4, D4.5]
+    priority: high
+
+  - id: "AC-2(1)"
+    title: "Automated Account Management"
+    pam_domains: [D1]
+    pam_controls: [D1.1, D1.3]
+    priority: medium
+
+  - id: "AC-3"
+    title: "Access Enforcement"
+    pam_domains: [D4]
+    pam_controls: [D4.1, D4.3]
+    priority: high
+
+  - id: "AC-6"
+    title: "Least Privilege"
+    pam_domains: [D4, D9]
+    pam_controls: [D4.1, D4.2, D9.1, D9.2]
+    priority: high
+
+  - id: "AC-6(5)"
+    title: "Privileged Accounts"
+    pam_domains: [D1, D2]
+    pam_controls: [D1.1, D1.2, D2.1]
+    priority: high
+
+  - id: "AC-6(9)"
+    title: "Log Privileged Functions"
+    pam_domains: [D7]
+    pam_controls: [D7.1, D7.2]
+    priority: high
+
+  - id: "AC-12"
+    title: "Session Termination"
+    pam_domains: [D5]
+    pam_controls: [D5.1, D5.4]
+    priority: medium
+
+  # Identification and Authentication Family
+  - id: "IA-2"
+    title: "Identification and Authentication"
+    pam_domains: [D6]
+    pam_controls: [D6.1, D6.2]
+    priority: high
+
+  - id: "IA-2(1)"
+    title: "MFA to Privileged Accounts"
+    pam_domains: [D6]
+    pam_controls: [D6.1, D6.2, D6.3]
+    priority: critical
+
+  - id: "IA-5"
+    title: "Authenticator Management"
+    pam_domains: [D2, D3]
+    pam_controls: [D2.1, D3.1, D3.4]
+    priority: high
+
+  - id: "IA-5(1)"
+    title: "Password-Based Authentication"
+    pam_domains: [D3]
+    pam_controls: [D3.2, D3.3, D3.4]
+    priority: medium
+
+  # Audit and Accountability Family
+  - id: "AU-2"
+    title: "Event Logging"
+    pam_domains: [D7]
+    pam_controls: [D7.1]
+    priority: high
+
+  - id: "AU-6"
+    title: "Audit Record Review"
+    pam_domains: [D7, D8]
+    pam_controls: [D7.3, D8.1]
+    priority: medium
+
+  - id: "AU-9"
+    title: "Protection of Audit Information"
+    pam_domains: [D7]
+    pam_controls: [D7.2]
+    priority: high
+
+  - id: "AU-12"
+    title: "Audit Record Generation"
+    pam_domains: [D7]
+    pam_controls: [D7.1, D7.5]
+    priority: high
+
+minimum_maturity:
+  critical: L3
+  high: L2
+  medium: L1

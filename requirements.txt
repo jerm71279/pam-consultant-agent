@@ -1,0 +1,18 @@
+# PAM Consultant Agent - Dependencies
+
+# Core dependencies
+PyYAML>=6.0
+pandas>=1.5.0
+
+# Web interface
+streamlit>=1.28.0
+
+# CLI utilities (optional)
+rich>=13.0.0  # For enhanced terminal output
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Type checking (optional)
+mypy>=1.0.0

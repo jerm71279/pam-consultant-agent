@@ -1,0 +1,60 @@
+# SOX (Sarbanes-Oxley) Compliance Profile
+# Maps PAM controls to SOX IT General Controls
+
+name: SOX ITGC
+version: "2002"
+description: Sarbanes-Oxley Act IT General Controls
+
+requirements:
+  - id: "AC-1"
+    title: "Access to Programs and Data"
+    pam_domains: [D2, D4]
+    pam_controls: [D2.1, D4.1, D4.3]
+    priority: high
+
+  - id: "AC-2"
+    title: "Segregation of Duties"
+    pam_domains: [D4]
+    pam_controls: [D4.1, D4.3]
+    priority: high
+
+  - id: "AC-3"
+    title: "User Access Reviews"
+    pam_domains: [D4]
+    pam_controls: [D4.5]
+    priority: high
+
+  - id: "AC-4"
+    title: "Privileged Access Management"
+    pam_domains: [D1, D2, D4]
+    pam_controls: [D1.1, D2.1, D4.1, D4.2]
+    priority: critical
+
+  - id: "AC-5"
+    title: "Authentication Controls"
+    pam_domains: [D3, D6]
+    pam_controls: [D3.4, D6.1, D6.2]
+    priority: high
+
+  - id: "LOG-1"
+    title: "Security Logging"
+    pam_domains: [D7]
+    pam_controls: [D7.1, D7.2, D7.3]
+    priority: high
+
+  - id: "LOG-2"
+    title: "Log Retention"
+    pam_domains: [D7]
+    pam_controls: [D7.5]
+    priority: medium
+
+  - id: "MON-1"
+    title: "Security Monitoring"
+    pam_domains: [D8]
+    pam_controls: [D8.1, D8.2]
+    priority: medium
+
+minimum_maturity:
+  critical: L3
+  high: L2
+  medium: L1

@@ -1,0 +1,65 @@
+# HIPAA Security Rule Compliance Profile
+# Maps PAM controls to HIPAA requirements
+
+name: HIPAA Security Rule
+version: "2013"
+description: Health Insurance Portability and Accountability Act
+
+requirements:
+  - id: "164.312(a)(1)"
+    title: "Access Control"
+    pam_domains: [D4]
+    pam_controls: [D4.1, D4.2, D4.3]
+    priority: high
+
+  - id: "164.312(a)(2)(i)"
+    title: "Unique User Identification"
+    pam_domains: [D1]
+    pam_controls: [D1.1]
+    priority: high
+
+  - id: "164.312(a)(2)(ii)"
+    title: "Emergency Access Procedure"
+    pam_domains: [D4]
+    pam_controls: [D4.2]
+    priority: high
+
+  - id: "164.312(a)(2)(iii)"
+    title: "Automatic Logoff"
+    pam_domains: [D5]
+    pam_controls: [D5.4]
+    priority: medium
+
+  - id: "164.312(a)(2)(iv)"
+    title: "Encryption and Decryption"
+    pam_domains: [D2]
+    pam_controls: [D2.2, D2.3]
+    priority: high
+
+  - id: "164.312(b)"
+    title: "Audit Controls"
+    pam_domains: [D7]
+    pam_controls: [D7.1, D7.3]
+    priority: high
+
+  - id: "164.312(c)(1)"
+    title: "Integrity"
+    pam_domains: [D7]
+    pam_controls: [D7.2]
+    priority: high
+
+  - id: "164.312(d)"
+    title: "Person or Entity Authentication"
+    pam_domains: [D6]
+    pam_controls: [D6.1, D6.2]
+    priority: high
+
+  - id: "164.308(a)(5)(ii)(D)"
+    title: "Password Management"
+    pam_domains: [D3]
+    pam_controls: [D3.1, D3.4]
+    priority: medium
+
+minimum_maturity:
+  high: L2
+  medium: L1
